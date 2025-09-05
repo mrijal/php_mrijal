@@ -16,12 +16,12 @@ $kolom = 0;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SOAL 1 | mrijal</title>
 </head>
 <body>
     <form action="">
         <?php if($view == 1): ?>
-            <div style="text-align: center;">
+            <div style="">
                 <label for="jumlahBaris">Inputkan Jumlah Baris:</label>
                 <input type="number" name="jumlah_baris" id="jumlahBaris">
                 <span>Contoh: 1</span>
@@ -38,18 +38,23 @@ $kolom = 0;
         <?php elseif($view == 2): ?>
             <?php for($i = 0; $i < $baris; $i++): ?>
                 <?php for($j = 0; $j < $kolom; $j++): ?>
-                    <input type="text" name="input<?= $i ?>_<?= $j ?>" id="input<?= $i ?>_<?= $j ?>">
+                    <span><?= $i + 1 ?>.<?= $j + 1 ?></span> <input type="text" name="input<?= $i ?>_<?= $j ?>" id="input<?= $i ?>_<?= $j ?>">
                 <?php endfor; ?>
                 <br>
-                <input type="hidden" name="view" value="3">
-                <button type="submit" name="submit">Submit</button>
             <?php endfor; ?>
+            <br>
+
+            <input type="hidden" name="jumlah_baris" value="<?= $baris ?>">
+            <input type="hidden" name="jumlah_kolom" value="<?= $kolom ?>"> 
+            <input type="hidden" name="view" value="3">
+
+            <button type="submit" name="submit">Submit</button>
         <?php elseif($view == 3): ?>
             <?php for($i = 0; $i < $baris; $i++): ?>
                 <?php for($j = 0; $j < $kolom; $j++): ?>
                     <span style="font-weight: bold;"><?= $i + 1 ?>.<?= $j + 1 ?> <?= htmlspecialchars($_GET['input'.$i.'_'.$j] ?? '') ?></span>
+                    <br>
                 <?php endfor; ?>
-                <br>
             <?php endfor; ?>
         <?php endif; ?>
     </form>
